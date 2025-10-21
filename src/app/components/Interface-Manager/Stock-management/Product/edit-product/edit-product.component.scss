@@ -1,0 +1,101 @@
+.form-wrapper {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.form-header {
+  margin-bottom: 2rem;
+  text-align: center;
+  
+  h2 {
+    margin: 0;
+    color: #303f9f; /* Indigo 800 */
+    font-weight: 500;
+  }
+  
+  p {
+    margin: 0.5rem 0 0;
+    color: #757575; /* Gray 600 */
+  }
+}
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-field {
+  width: 100%;
+}
+
+.date-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  
+  label {
+    font-size: 0.875rem;
+    color: rgba(0, 0, 0, 0.6);
+    margin-left: 0.5rem;
+  }
+  
+  .date-input {
+    padding: 1rem;
+    padding-left: 2.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+    
+    &:focus {
+      outline: none;
+      border-color: #3f51b5; /* Indigo 500 */
+    }
+  }
+  
+  .date-icon {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    color: rgba(0, 0, 0, 0.54);
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+  
+  .submit-btn {
+    background-color: #3f51b5; /* Indigo 500 */
+    color: white;
+  }
+  
+  .reset-btn {
+    border-color: rgba(0, 0, 0, 0.12);
+    color: #3f51b5; /* Indigo 500 */
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .form-wrapper {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+    
+    button {
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,58 @@
+<h2>🚚 Prêt pour Livraison</h2>
+
+<div class="filters">
+  <!-- Filtre par date -->
+  <mat-form-field appearance="outline">
+    <mat-label>Filtrer par date</mat-label>
+    <input matInput [matDatepicker]="picker" [(ngModel)]="filterDate" placeholder="Choisir une date">
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+  <!-- Recherche par adresse -->
+  <mat-form-field appearance="outline">
+    <mat-label>Rechercher une adresse</mat-label>
+    <input matInput type="text" [(ngModel)]="searchAddress" placeholder="Tapez une adresse">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+</div>
+
+<!-- Liste filtrée -->
+<mat-card *ngFor="let order of filteredOrders" class="order-card mat-elevation-z4">
+  <mat-card-header>
+    <mat-card-title>Commande à Livrer</mat-card-title>
+    <mat-chip color="primary">{{ order.orderStatus }}</mat-chip>
+  </mat-card-header>
+
+  <mat-card-content>
+    <p><strong>Plats :</strong>
+      <span *ngFor="let dishLine of order.dishLines; let i = index">
+        {{ dishLine.dish.nameDishe }} (x{{ dishLine.quantity }})
+        <span *ngIf="i < order.dishLines.length - 1">, </span>
+      </span>
+    </p>
+    <p *ngIf="order.price"><strong>Prix de la commande :</strong> {{ order.price.toFixed(2) }} TND</p>
+
+    <p *ngIf="order.notes"><strong>Remarques :</strong> {{ order.notes }}</p>
+    <p *ngIf="order.address"><strong>Adresse :</strong> {{ order.address }}</p>
+    <p *ngIf="order.phone"><strong>Téléphone :</strong> {{ order.phone }}</p>
+    <p *ngIf="order.client?.email"><strong>Client :</strong> {{ order.client?.email }}</p>
+    <p *ngIf="order.createdAt">
+      <strong>Date :</strong> {{ order.createdAt | date:'fullDate' }} {{ order.createdAt | date:'shortTime' }}
+    </p>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button mat-raised-button color="primary"
+            *ngIf="order.orderStatus === 'READY_TO_SERVE'"
+            (click)="startDelivery(order)">
+      🚚 Commencer Livraison
+    </button>
+
+    <button mat-raised-button color="accent"
+            *ngIf="order.orderStatus === 'OUT_FOR_DELIVERY'"
+            (click)="finishDelivery(order)">
+      ✅ Livré
+    </button>
+  </mat-card-actions>
+</mat-card>

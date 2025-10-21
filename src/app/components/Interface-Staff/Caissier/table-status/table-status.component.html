@@ -1,0 +1,45 @@
+<div class="container">
+  <h2>Statut des Tables</h2>
+
+  <!-- Barre de recherche -->
+  <div class="search-bar">
+    <input type="text"
+           placeholder="Rechercher par numéro de table..."
+           [(ngModel)]="searchNumber"
+           (input)="filterTables()">
+  </div>
+
+  <!-- Tableau des tables -->
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Numéro</th>
+        <th>Capacité</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of filteredTables">
+        <td>{{ t.idTable }}</td>
+        <td>{{ t.number }}</td>
+        <td>{{ t.capacity }}</td>
+        <td>
+          <span class="status-badge" 
+                [ngClass]="t.isAvailable ? 'available' : 'occupied'">
+            {{ t.isAvailable ? 'Disponible' : 'Occupée' }}
+          </span>
+        </td>
+        <td class="actions">
+          <button class="btn-occupy" 
+                  (click)="occupy(t)" 
+                  [disabled]="!t.isAvailable">Occuper</button>
+          <button class="btn-free" 
+                  (click)="free(t)" 
+                  [disabled]="t.isAvailable">Libérer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

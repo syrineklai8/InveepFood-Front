@@ -1,0 +1,19 @@
+<mat-card class="cardWithShadow">
+  <mat-card-content>
+    <mat-card-title>Top Ordered Dishes</mat-card-title>
+
+    <div class="timeline m-t-24">
+      <div *ngFor="let dish of topDishes" class="timeline-item d-flex overflow-hidden">
+        <div class="time text-right f-s-14">{{ dish.ordered_times }}x</div>
+        <div class="point d-flex align-items-center">
+          <span class="timeline-badge border-success m-y-8"></span>
+          <span class="timline-border d-block"></span>
+        </div>
+        <div class="desc">
+          <span class="f-s-14 lh-20 f-w-600 d-block">{{ dish.dish }}</span>
+        </div>
+      </div>
+    </div>
+
+  </mat-card-content>
+</mat-card>

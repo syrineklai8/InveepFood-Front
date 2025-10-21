@@ -1,0 +1,120 @@
+<div class="form-wrapper">
+  <div class="top-actions">
+    <button mat-raised-button color="primary" [routerLink]="['/list-dishes']">
+      <mat-icon>list</mat-icon> Les plats
+    </button>
+  </div>
+
+  <div class="form-header">
+    <h2>Créer un nouveau plat</h2>
+    <p>Remplissez les détails du plat ci-dessous</p>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" class="dish-form modern-layout">
+    <!-- 🧱 Partie gauche : Ingrédients -->
+    <div class="side-section">
+      <h4>Ingrédients</h4>
+
+      <div class="form-inline">
+        <!-- 🟢 Sélection du produit depuis le stock -->
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Sélectionner le produit</mat-label>
+          <mat-select [(ngModel)]="newIngredient.productId" name="productId" required>
+            <mat-option *ngFor="let product of availableProducts" [value]="product.idProduct">
+              {{ product.nameProduct }} ({{ product.unitOfMeasure }})
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- 🔢 Quantité nécessaire pour ce plat -->
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Quantité</mat-label>
+          <input matInput [(ngModel)]="newIngredient.quantity" name="quantity" required>
+        </mat-form-field>
+
+        <!-- ➕ Ajouter l'ingrédient -->
+        <button mat-raised-button color="accent" type="button" (click)="addIngredient()">
+          <mat-icon>add</mat-icon> Ajouter
+        </button>
+      </div>
+
+      <!-- 📃 Liste des ingrédients ajoutés -->
+      <div *ngIf="dish.productList.length > 0" class="ingredient-list">
+        <mat-list>
+          <mat-list-item *ngFor="let ingredient of dish.productList; let i = index">
+            {{ ingredient.quantity }} de {{ ingredient.productName }}
+            <button mat-icon-button color="warn" (click)="removeIngredient(i)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </mat-list-item>
+        </mat-list>
+      </div>
+    </div>
+
+    <!-- 🧱 Partie droite : Informations principales -->
+    <div class="main-section">
+      <!-- Nom du plat -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Nom du plat</mat-label>
+        <input matInput [(ngModel)]="dish.nameDishe" name="nameDishe" required>
+        <mat-icon matSuffix>restaurant</mat-icon>
+        <mat-error>Le nom du plat est requis</mat-error>
+      </mat-form-field>
+
+      <!-- Catégorie du plat -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Catégorie</mat-label>
+        <mat-select [(ngModel)]="dish.dishesCategory" name="dishesCategory" required>
+          <mat-option *ngFor="let category of categories" [value]="category">
+            {{ category | titlecase }}
+          </mat-option>
+        </mat-select>
+        <mat-icon matSuffix>category</mat-icon>
+        <mat-error>Veuillez sélectionner une catégorie</mat-error>
+      </mat-form-field>
+
+      <!-- Image (base64) -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Image Base64 (URL de données)</mat-label>
+        <textarea matInput rows="5" [(ngModel)]="dish.image" name="imageBase64" placeholder="Collez le base64 ici"></textarea>
+        <mat-error>L'image Base64 est requise</mat-error>
+      </mat-form-field>
+
+      <!-- Prix HT -->
+<mat-form-field appearance="outline" class="form-field">
+  <mat-label>Prix HT</mat-label>
+  <input matInput type="number" [(ngModel)]="dish.prixHT" name="prixHT" required min="0" step="0.01">
+  <span matPrefix>$&nbsp;</span>
+  <mat-error>Veuillez entrer un prix HT valide</mat-error>
+</mat-form-field>
+
+<!-- TVA -->
+<mat-form-field appearance="outline" class="form-field">
+  <mat-label>TVA (%)</mat-label>
+  <input matInput type="number" [(ngModel)]="dish.tva" name="tva" required min="0" step="0.01">
+  <mat-icon matSuffix>percent</mat-icon>
+  <mat-error>Veuillez entrer une TVA valide</mat-error>
+</mat-form-field>
+
+<!-- Prix TTC (calculé automatiquement, disabled pour l'édition) -->
+<mat-form-field appearance="outline" class="form-field">
+  <mat-label>Prix TTC</mat-label>
+  <input matInput type="number" [value]="prixTTC" disabled>
+  <span matPrefix>$&nbsp;</span>
+</mat-form-field>
+
+
+
+
+      <!-- Boutons -->
+      <div class="form-actions">
+        <button mat-raised-button color="primary" type="submit" class="submit-btn">
+          <mat-icon>save</mat-icon> Créer le plat
+        </button>
+        <button mat-stroked-button type="button" (click)="resetForm()" class="reset-btn">
+          <mat-icon>clear</mat-icon> Effacer le formulaire
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

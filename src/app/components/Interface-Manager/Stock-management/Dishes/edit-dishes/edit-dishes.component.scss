@@ -1,0 +1,66 @@
+.page-container {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.top-actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.edit-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  padding: 20px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.form-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+}
+
+.ingredients-card {
+  border-radius: 12px;
+  background: #fafafa;
+}
+
+.form-field {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.form-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  mat-form-field {
+    flex: 1;
+  }
+}
+
+.ingredient-list {
+  margin-top: 15px;
+
+  mat-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #ddd;
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

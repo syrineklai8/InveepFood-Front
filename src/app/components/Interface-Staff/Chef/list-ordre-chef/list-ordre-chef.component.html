@@ -1,0 +1,57 @@
+<mat-button-toggle-group
+  [(ngModel)]="filterType"
+  class="filter-toggle"
+  appearance="standard"
+  exclusive
+  (change)="updatePagedOrders()"
+>
+  <mat-button-toggle value="ALL">Tous</mat-button-toggle>
+  <mat-button-toggle value="LOCAL">Local</mat-button-toggle>
+  <mat-button-toggle value="DELIVERY">Livraison</mat-button-toggle>
+</mat-button-toggle-group>
+
+<!-- COMMANDES -->
+<ng-container *ngFor="let order of pagedOrders">
+  <mat-card class="order-card mat-elevation-z4" [ngClass]="getCardClass(order)">
+    <mat-card-header>
+      <mat-card-title>
+        {{ order.numTable ? 'Table ' + order.numTable : 'Livraison' }}
+      </mat-card-title>
+      <mat-chip color="primary" selected>{{ order.orderStatus }}</mat-chip>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p>
+        <strong>Plats :</strong>
+        <span *ngFor="let dishLine of order.dishLines; let i = index">
+          {{ dishLine.dish.nameDishe }} (x{{ dishLine.quantity }})
+          <span *ngIf="i < order.dishLines.length - 1">, </span>
+        </span>
+      </p>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="startOrder(order)" [disabled]="order.orderStatus === 'READY_TO_SERVE'">
+        Commencer
+      </button>
+      <button mat-raised-button color="accent" (click)="markAsReady(order)" [disabled]="order.orderStatus === 'READY_TO_SERVE'">
+        Prêt
+      </button>
+      <button mat-raised-button color="warn" (click)="generateReceipt(order)">
+        🧾 Télécharger Reçu
+      </button>
+      <button mat-raised-button color="primary" (click)="generateReceipt(order, true)">
+        🖨️ Imprimer
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</ng-container>
+
+<!-- Paginator -->
+<mat-paginator
+  [length]="filteredOrders.length"
+  [pageSize]="pageSize"
+  [pageSizeOptions]="[5, 10, 20]"
+  showFirstLastButtons
+>
+</mat-paginator>

@@ -1,0 +1,44 @@
+<mat-card class="archive-card">
+  <mat-toolbar color="primary" class="archive-toolbar">
+    <mat-icon>archive</mat-icon>
+    <span class="toolbar-title">📚 Archives des commandes</span>
+  </mat-toolbar>
+
+  <div class="table-container">
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+      <!-- Colonne Nom du fichier -->
+      <ng-container matColumnDef="fileName">
+        <th mat-header-cell *matHeaderCellDef>Nom du fichier</th>
+        <td mat-cell *matCellDef="let pdf">{{ pdf.fileName }}</td>
+      </ng-container>
+
+      <!-- Colonne Date d'archivage -->
+      <ng-container matColumnDef="archiveDate">
+        <th mat-header-cell *matHeaderCellDef>Date d'archivage</th>
+        <td mat-cell *matCellDef="let pdf">{{ pdf.archiveDate | date:'mediumDate' }}</td>
+      </ng-container>
+
+      <!-- Colonne Action -->
+      <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef>Action</th>
+        <td mat-cell *matCellDef="let pdf">
+          <button mat-icon-button color="accent" (click)="downloadPdf(pdf)" matTooltip="Télécharger PDF">
+            <mat-icon>download</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    </table>
+
+    <!-- Pagination -->
+    <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+
+    <div *ngIf="archivedPdfs.length === 0" class="empty-state">
+      Aucun PDF archivé disponible.
+    </div>
+  </div>
+</mat-card>

@@ -1,0 +1,63 @@
+<!-- src/app/components/create-supplier/create-supplier.component.html -->
+
+<div class="form-wrapper">
+  <div class="form-header">
+    <h2>Créer un nouveau fournisseur</h2>
+    <p>Remplissez les informations du fournisseur ci-dessous</p>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" class="supplier-form">
+    <!-- Nom du fournisseur -->
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Nom du fournisseur</mat-label>
+      <input matInput [(ngModel)]="supplier.nameSupplier" name="nameSupplier" required>
+      <mat-icon matSuffix>business</mat-icon>
+      <mat-error>Le nom du fournisseur est requis</mat-error>
+    </mat-form-field>
+
+    <!-- Numéro de téléphone -->
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Numéro de téléphone</mat-label>
+      <input matInput type="number" [(ngModel)]="supplier.numberSupplier" 
+             name="numberSupplier" required>
+      <mat-icon matSuffix>phone</mat-icon>
+      <mat-error>Veuillez entrer un numéro de téléphone valide</mat-error>
+    </mat-form-field>
+
+    <!-- Email -->
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" [(ngModel)]="supplier.email" 
+             name="email" required>
+      <mat-icon matSuffix>email</mat-icon>
+      <mat-error>Veuillez entrer un email valide</mat-error>
+    </mat-form-field>
+
+    <!-- Produit fourni -->
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Produit fourni</mat-label>
+      <input matInput [(ngModel)]="supplier.productSupplied" 
+             name="productSupplied" required>
+      <mat-icon matSuffix>inventory</mat-icon>
+      <mat-error>Le produit fourni est requis</mat-error>
+    </mat-form-field>
+
+    <!-- Adresse -->
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Adresse</mat-label>
+      <textarea matInput [(ngModel)]="supplier.address" 
+                name="address" required rows="3"></textarea>
+      <mat-icon matSuffix>location_on</mat-icon>
+      <mat-error>L'adresse est requise</mat-error>
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" class="submit-btn">
+        <mat-icon>save</mat-icon> Créer le fournisseur
+      </button>
+      <button mat-stroked-button type="button" (click)="resetForm()" class="reset-btn">
+        <mat-icon>clear</mat-icon> Effacer le formulaire
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,165 @@
+.signup-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #7ac5dc 0%, #127891  100%);
+  font-family: 'Poppins', sans-serif;
+
+  .signup-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.05);
+
+    .app-name {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 2rem;
+
+      span {
+        color: #ffd700; // GELIVRO secondary color
+      }
+    }
+
+    .sections {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+
+      .section-card {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 1.8rem;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        cursor: pointer;
+
+        &:hover {
+          transform: translateY(-5px);
+          background: rgba(255,255,255,0.15);
+        }
+
+        h3 {
+          font-size: 1.6rem;
+          font-weight: 700;
+          color: #fff;
+          margin-bottom: 0.5rem;
+        }
+
+        p {
+          font-size: 1rem;
+          color: rgba(255,255,255,0.85);
+          line-height: 1.5;
+        }
+      }
+    }
+  }
+
+  .signup-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem;
+
+    .signup-card {
+      width: 100%;
+      max-width: 400px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding: 2.5rem;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+
+      .title {
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin-bottom: 2rem;
+        color: #2d3748;
+      }
+
+      .signup-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+
+        .full-width {
+          width: 100%;
+        }
+      }
+
+      .submit-btn {
+        background-color: #1c8dde;
+        color: white;
+        border: none;
+        padding: 1rem;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+
+        &:hover {
+          background-color: #106aaa;
+          transform: translateY(-2px);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+      }
+
+      .signup-link {
+        text-align: center;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+        color: #718096;
+
+        a {
+          color: #667eea;
+          font-weight: 600;
+          cursor: pointer;
+          text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .signup-container {
+    flex-direction: column;
+
+    .signup-left, .signup-right {
+      flex: unset;
+      width: 100%;
+      padding: 2rem;
+    }
+
+    .signup-left {
+      order: 2;
+      text-align: center;
+
+      .sections {
+        .section-card {
+          h3 {
+            font-size: 1.5rem;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+<!-- Plats disponibles -->
+<div class="container">
+
+  <aside class="category-sidebar">
+    <h3>{{ 'Catégories' | translate }}</h3>
+    <ul>
+      <li (click)="filterByCategory(null)" [class.selected]="selectedCategory === null">{{ 'Tous' | translate }}</li>
+      <li *ngFor="let cat of categories"
+          (click)="filterByCategory(cat)"
+          [class.selected]="selectedCategory === cat">
+        {{ cat }}
+      </li>
+    </ul>
+  </aside>
+
+  <main class="dishes-container">
+    <div class="dish-card" *ngFor="let dish of filteredDishes">
+      <img [src]="dish.image" alt="{{ dish.nameDishe }}" />
+      <div class="dish-info">
+        <h3>{{ dish.nameDishe }}</h3>
+        <p>{{ dish.price }} TND</p>
+
+        <div class="quantity-controls">
+          <button (click)="removeDish(dish)">-</button>
+          <span>{{ getQuantity(dish) }}</span>
+          <button (click)="addDish(dish)">+</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<!-- Bouton confirmer -->
+<button class="confirm-btn" (click)="openModal()" [disabled]="selectedDishes.length === 0">
+  {{ 'Confirmer la commande' | translate }}
+</button>
+
+<!-- Section prix -->
+<div class="total-section">
+  <mat-divider></mat-divider>
+
+  <div class="total-line">
+    <span>{{ 'Prix commande' | translate }} :</span>
+    <span>{{ totalPrice.toFixed(2) }} TND</span>
+  </div>
+
+  <div class="total-line">
+    <span>{{ 'Prix livraison' | translate }} :</span>
+    <span>{{ deliveryPrice.toFixed(2) }} TND</span>
+  </div>
+
+  <div class="total-line final">
+    <strong>{{ 'Total à payer' | translate }} :</strong>
+    <strong class="total-price">{{ finalTotal.toFixed(2) }} TND</strong>
+  </div>
+</div>
+
+<!-- Modal pour les informations de livraison -->
+<div class="modal-backdrop" *ngIf="showModal">
+  <div class="modal mat-elevation-z8">
+    
+    <h3>{{ 'Informations de livraison' | translate }}</h3>
+    <form #orderForm="ngForm" class="material-form">
+
+      <!-- Adresse -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'Adresse' | translate }}</mat-label>
+        <input matInput [(ngModel)]="formData.address" name="address" required #addressRef="ngModel" />
+        <mat-error *ngIf="addressRef.invalid && addressRef.touched">
+          {{ 'Adresse obligatoire' | translate }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Numéro de téléphone -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'Numéro de téléphone' | translate }}</mat-label>
+        <input matInput type="tel" [(ngModel)]="formData.phone" name="phone" required #phoneRef="ngModel" />
+        <mat-error *ngIf="phoneRef.invalid && phoneRef.touched">
+          {{ 'Numéro de téléphone obligatoire' | translate }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Remarque -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'Remarque' | translate }}</mat-label>
+        <textarea matInput [(ngModel)]="formData.notes" name="notes"></textarea>
+      </mat-form-field>
+
+      <!-- Section prix -->
+      <div class="total-section">
+        <mat-divider></mat-divider>
+
+        <div class="total-line">
+          <span>{{ 'Prix commande' | translate }} :</span>
+          <span>{{ totalPrice.toFixed(2) }} TND</span>
+        </div>
+
+        <div class="total-line">
+          <span>{{ 'Prix livraison' | translate }} :</span>
+          <span>{{ deliveryPrice.toFixed(2) }} TND</span>
+        </div>
+
+        <div class="total-line final">
+          <strong>{{ 'Total à payer' | translate }} :</strong>
+          <strong class="total-price">{{ finalTotal.toFixed(2) }} TND</strong>
+        </div>
+      </div>
+
+      <!-- Méthode de paiement -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'Méthode de paiement' | translate }}</mat-label>
+        <mat-select [(ngModel)]="formData.paymentMethod" name="paymentMethod" required #paymentRef="ngModel">
+          <mat-option value="cash">{{ 'Espèces' | translate }}</mat-option>
+          <mat-option value="card">{{ 'Carte bancaire' | translate }}</mat-option>
+        </mat-select>
+        <mat-error *ngIf="paymentRef.invalid && paymentRef.touched">
+          {{ 'Méthode de paiement obligatoire' | translate }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Boutons -->
+      <div class="modal-actions">
+        <button mat-raised-button color="primary" type="button" 
+                (click)="submitOrder()" 
+                [disabled]="orderForm.invalid">
+          {{ 'Envoyer' | translate }}
+        </button>
+        <button mat-stroked-button color="warn" type="button" (click)="cancelModal()">
+          {{ 'Annuler' | translate }}
+        </button>
+      </div>
+      
+    </form>
+
+    <!-- Affichage si paiement par carte -->
+    <div *ngIf="formData.paymentMethod === 'card'" class="card-placeholder">
+      <button mat-flat-button color="accent">{{ 'Carte' | translate }}</button>
+    </div>
+    
+  </div>
+</div>

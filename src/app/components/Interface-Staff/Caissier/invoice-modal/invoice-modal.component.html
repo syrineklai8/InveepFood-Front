@@ -1,0 +1,49 @@
+<h2 mat-dialog-title>Créer Client & Facture</h2>
+
+<mat-dialog-content class="modal-content">
+  <form [formGroup]="clientForm" class="invoice-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Type de Client</mat-label>
+      <mat-select formControlName="clientType">
+        <mat-option value="INDIVIDUAL">Particulier</mat-option>
+        <mat-option value="PROFESSIONAL">Professionnel</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nom</mat-label>
+      <input matInput formControlName="nameClient">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Adresse</mat-label>
+      <input matInput formControlName="address">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Numéro de Téléphone</mat-label>
+      <input matInput formControlName="phoneNumber">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width" *ngIf="clientForm.get('clientType')?.value === 'PROFESSIONAL'">
+      <mat-label>Nom de l’Entreprise</mat-label>
+      <input matInput formControlName="companyName">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width" *ngIf="clientForm.get('clientType')?.value === 'PROFESSIONAL'">
+      <mat-label>ID Fiscal</mat-label>
+      <input matInput formControlName="taxId" readonly>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button color="warn" (click)="dialogRef.close()">Annuler</button>
+  <button mat-raised-button color="primary" (click)="saveClient()" [disabled]="clientForm.invalid || createdClient">Enregistrer Client</button>
+  <button mat-raised-button color="accent" (click)="generateInvoice()" [disabled]="!createdClient">Générer Facture</button>
+</mat-dialog-actions>

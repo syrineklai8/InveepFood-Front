@@ -1,0 +1,53 @@
+<div class="filter-bar">
+  <mat-form-field appearance="outline">
+    <mat-label>Filtrer par catégorie</mat-label>
+    <mat-select [(value)]="selectedCategory">
+      <mat-option *ngFor="let cat of categories" [value]="cat">
+        {{ cat }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<div class="top-bar">
+  <button mat-raised-button color="accent" [routerLink]="['/create-dishes']">
+    <mat-icon>add</mat-icon> Nouveau plat
+  </button>
+  <button mat-raised-button color="warn" (click)="openRebutsModal()">
+    <mat-icon>report_problem</mat-icon> Rebuts
+  </button>
+   <button mat-raised-button color="primary" (click)="openDeliveryInfoModal()">
+    <mat-icon>local_shipping</mat-icon> Livraison Info
+  </button>
+</div>
+
+<div class="dishes-container" *ngIf="!selectedDish">
+  <div class="grid">
+<mat-card class="dish-card" *ngFor="let dish of filteredDishes">
+      <img mat-card-image [src]="dish.image" alt="{{ dish.nameDishe }}" *ngIf="dish.image" />
+
+      <mat-card-header>
+        <mat-card-title>{{ dish.nameDishe }}</mat-card-title>
+        <mat-card-subtitle>{{ dish.dishesCategory }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p class="price">{{ dish.price }} DT</p>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-raised-button color="primary" (click)="editDish(dish)">
+          <mat-icon>edit</mat-icon> Modifier
+        </button>
+        <button mat-raised-button color="warn" (click)="deleteDish(dish.idDishes!)">
+          <mat-icon>delete</mat-icon> Supprimer
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>
+
+<!-- Quand un plat est sélectionné, afficher le formulaire -->
+<div *ngIf="selectedDish" class="editor-container">
+  <app-edit-dishes [dishInput]="selectedDish" (close)="closeEditor()"></app-edit-dishes>
+</div>

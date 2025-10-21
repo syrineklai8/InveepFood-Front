@@ -1,0 +1,90 @@
+<div class="login-container">
+  <div class="login-left">
+    <!-- Logo et nom -->
+    <div class="logo-container">
+      <img src="assets/logo_inveep_food-.png" alt="Logo Inveep Food" class="logo">
+      <div class="app-name">Inveep<span>Food</span></div>
+    </div>
+
+    <div class="sections">
+      <div class="section-card">
+        <h3>ERP Intelligente pour Restaurant</h3>
+        <p>
+          Gérez les stocks, le personnel et les fournisseurs facilement. Suivez les ingrédients, automatisez les commandes et archivez les documents — tout au même endroit.
+        </p>
+      </div>
+      <div class="section-card">
+        <h3>Expérience de Restauration Fluide</h3>
+        <p>
+          Compatible tablette pour les serveurs, mises à jour en temps réel pour les chefs, et récompenses pour les équipes de livraison. Sur place ou en livraison, nous simplifions tout.
+        </p>
+      </div>
+      <div class="section-card">
+        <h3>Conçu pour l’Efficacité</h3>
+        <p>
+          Idées de recettes avec IA, tableaux de bord basés sur les rôles et facturation sans papier. Votre restaurant, plus intelligent et plus rapide.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="toggle-login">
+      <button (click)="toggleMode('staff')" [class.active]="mode==='staff'">Personnel</button>
+      <button (click)="toggleMode('client')" [class.active]="mode==='client'">Client</button>
+    </div>
+
+    <div class="card">
+      <h2 class="title">{{ mode === 'staff' ? 'Connexion Personnel' : 'Connexion Client' }}</h2>
+
+      <form (ngSubmit)="onSubmit()" class="login-form">
+        <div class="form-group">
+          <label for="email">Adresse Email</label>
+          <input 
+            type="email" 
+            id="email" 
+            [(ngModel)]="credentials.email" 
+            name="email" 
+            required
+            placeholder="votre.email@exemple.com">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <input 
+            type="password" 
+            id="password" 
+            [(ngModel)]="credentials.password" 
+            name="password" 
+            required
+            placeholder="••••••••">
+        </div>
+
+        <button type="submit" class="submit-btn">Se Connecter</button>
+      </form>
+
+      
+
+      <div class="signup-link">
+        <span>Pas encore inscrit ?</span>
+        <a (click)="navigateToSignup()" class="signup-btn">Créer un compte</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Footer -->
+<footer class="login-footer">
+  <div class="footer-content">
+    <div class="footer-left">
+      <h3>Contact</h3>
+      
+      <p>contact&#64;inveepfood.com</p>
+    </div>
+    <div class="footer-right">
+      <h3>InveepFood</h3>
+      <p>La solution tout-en-un pour la gestion moderne de votre restaurant.</p>
+      <p>&copy; 2025 InveepFood. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+

@@ -1,0 +1,72 @@
+<div class="income-wrapper">
+  <h2 class="title">Revenu quotidien par plat</h2>
+
+  <table mat-table [dataSource]="incomePerDish | keyvalue" class="mat-elevation-z8 styled-table">
+
+    <ng-container matColumnDef="dish">
+      <th mat-header-cell *matHeaderCellDef class="header-cell">Plat</th>
+      <td mat-cell *matCellDef="let item" class="cell">{{ item.key }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="income">
+      <th mat-header-cell *matHeaderCellDef class="header-cell">Revenu (DT)</th>
+      <td mat-cell *matCellDef="let item" class="cell income-cell">{{ item.value | number:'1.0-2' }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['dish', 'income']" class="header-row"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['dish', 'income'];" class="data-row"></tr>
+  </table>
+</div>
+<!-- Section Revenu Journalier -->
+<div class="daily-revenue-wrapper">
+  <h2 class="title">Revenu quotidien</h2>
+
+  <table mat-table [dataSource]="dailyRevenue" class="mat-elevation-z8 styled-table">
+
+    <ng-container matColumnDef="date">
+      <th mat-header-cell *matHeaderCellDef class="header-cell">Date</th>
+      <td mat-cell *matCellDef="let row" class="cell">{{ row.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="total">
+      <th mat-header-cell *matHeaderCellDef class="header-cell">Total (DT)</th>
+      <td mat-cell *matCellDef="let row" class="cell income-cell">
+        {{ row.total | number: '1.0-2' }}
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['date', 'total']" class="header-row"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['date', 'total'];" class="data-row"></tr>
+  </table>
+</div>
+
+<!-- Section Rebut -->
+<div class="rebuts-wrapper">
+  <h2 class="title">Statistiques des rebuts</h2>
+  <p><strong>Total des rebuts :</strong> {{ totalRebuts }}</p>
+
+  <table mat-table [dataSource]="rebutsList" class="mat-elevation-z8 styled-table">
+
+    <ng-container matColumnDef="orderId">
+      <th mat-header-cell *matHeaderCellDef class="header-cell">ID de commande</th>
+      <td mat-cell *matCellDef="let rebut" class="cell">{{ rebut.orderId }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="dishes">
+      <th mat-header-cell *matHeaderCellDef class="header-cell">Plats</th>
+      <td mat-cell *matCellDef="let rebut" class="cell">
+<span *ngFor="let d of rebut.dishes">
+  {{ d.dish?.nameDishe || 'N/A' }} (x{{ d.quantity }}),
+</span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="comment">
+      <th mat-header-cell *matHeaderCellDef class="header-cell">Commentaire</th>
+      <td mat-cell *matCellDef="let rebut" class="cell">{{ rebut.comment }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['orderId','dishes','comment']" class="header-row"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['orderId','dishes','comment'];" class="data-row"></tr>
+  </table>
+</div>

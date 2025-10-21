@@ -1,0 +1,116 @@
+<div class="create-order-container">
+  <h2 class="title">Nouvelle Commande</h2>
+
+  <div class="main-layout">
+    <!-- 📝 FORMULAIRE COMMANDE -->
+    <mat-card class="order-card">
+      <mat-card-header>
+        <mat-card-title>Détails de la commande</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="order-details">
+         <div class="tables-selector">
+   <h3 class="tables-title">Choisir une table</h3>
+  <div class="tables-grid">
+    <button *ngFor="let table of tables"
+            class="table-button"
+            [ngClass]="{
+              'available': table.isAvailable, 
+              'occupied': !table.isAvailable, 
+              'selected': selectedTable?.idTable === table.idTable
+            }"
+            (click)="selectTable(table)"
+            [disabled]="!table.isAvailable">
+      <span class="table-number">{{ table.number }}</span>
+      <span class="table-capacity" *ngIf="table.capacity">⦿ {{ table.capacity }}</span>
+      <span class="table-status">
+        {{ table.isAvailable ? 'Disponible' : 'Occupée' }}
+      </span>
+    </button>
+  </div>
+</div>
+
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Remarques</mat-label>
+            <textarea matInput [(ngModel)]="order.notes" placeholder="Remarques supplémentaires..."></textarea>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-raised-button color="primary"
+                (click)="submitOrder()"
+                [disabled]="!order.numTable || dishLines.length === 0">
+          Valider la commande
+        </button>
+      </mat-card-actions>
+    </mat-card>
+
+    <!-- ✅ Résumé des plats ajoutés -->
+    <mat-card *ngIf="dishLines.length > 0" class="summary-card mt-3">
+      <mat-card-header>
+        <mat-card-title>Plats dans la commande</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-list>
+          <mat-list-item *ngFor="let line of dishLines">
+            <div class="line-content">
+              <span>{{ line.dish.nameDishe }}</span>
+              <div class="line-right">
+                <span class="qty">× {{ line.quantity }}</span>
+                <span class="price">{{ (line.dish.price * line.quantity).toFixed(2) }} DT</span>
+              </div>
+            </div>
+          </mat-list-item>
+        </mat-list>
+        <div class="total-section">
+          <mat-divider></mat-divider>
+          <div class="total-line">
+            <span>Total :</span>
+            <span class="total-price">{{ getTotalPrice().toFixed(2) }} DT</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- 🍽️ LISTE DES PLATS + FILTRE -->
+    <div class="dishes-section" style="flex: 3;">
+      <!-- 🔍 Barre de filtrage -->
+      <div class="filter-bar">
+        <mat-form-field appearance="outline">
+          <mat-label>Filtrer par catégorie</mat-label>
+          <mat-select [(ngModel)]="selectedCategory" (selectionChange)="filterDishesByCategory()">
+            <mat-option value="">Toutes</mat-option>
+            <mat-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- 🧾 Liste des plats filtrés -->
+      <div class="dishes-grid">
+        <mat-grid-list cols="3" gutterSize="16" rowHeight="1:1">
+          <mat-grid-tile *ngFor="let dish of filteredDishes">
+            <mat-card class="dish-card">
+              <img mat-card-image *ngIf="dish.image" [src]="dish.image" alt="{{ dish.nameDishe }}">
+              <mat-card-content>
+                <h3>{{ dish.nameDishe }}</h3>
+                <p>Prix : {{ dish.price }} DT</p>
+                <div class="quantity-controls">
+                  <button mat-icon-button color="warn" (click)="decreaseQuantity(dish)">
+                    <mat-icon>remove_circle</mat-icon>
+                  </button>
+                  <span class="quantity">{{ getQuantity(dish) }}</span>
+                  <button mat-icon-button color="primary" (click)="increaseQuantity(dish)">
+                    <mat-icon>add_circle</mat-icon>
+                  </button>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </mat-grid-tile>
+        </mat-grid-list>
+      </div>
+    </div>
+  </div>
+</div>

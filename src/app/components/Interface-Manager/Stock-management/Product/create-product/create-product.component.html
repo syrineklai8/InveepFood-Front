@@ -1,0 +1,96 @@
+<div class="form-wrapper">
+  <div class="form-header">
+    <h2>Create New Product</h2>
+    <p>Fill in the product details below</p>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" class="product-form">
+    <!-- Product Name -->
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Product Name</mat-label>
+      <input matInput [(ngModel)]="product.nameProduct" name="nameProduct" required>
+      <mat-icon matSuffix>inventory_2</mat-icon>
+      <mat-error>Product name is required</mat-error>
+    </mat-form-field>
+  
+    <!-- Suppliers -->
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Suppliers</mat-label>
+      <mat-select multiple [(ngModel)]="product.supplierIds" name="supplierIds">
+        <mat-option *ngFor="let supplier of suppliers" [value]="supplier.idSupplier">
+          {{ supplier.nameSupplier }}
+        </mat-option>
+      </mat-select>
+      <mat-icon matSuffix>local_shipping</mat-icon>
+      <mat-hint>Select one or more suppliers</mat-hint>
+    </mat-form-field>
+
+    <!-- Product Category -->
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Product Category</mat-label>
+      <mat-select [(ngModel)]="product.productCategory" name="productCategory" required>
+        <mat-option value="FRUIT">Fruit</mat-option>
+        <mat-option value="VEGETABLES">Vegetables</mat-option>
+        <mat-option value="MEAT">Meat</mat-option>
+        <mat-option value="POULTRY">Poultry</mat-option>
+        <mat-option value="BAKERY">Bakery</mat-option>
+        <mat-option value="DRINKS">Drinks</mat-option>
+      </mat-select>
+      <mat-icon matSuffix>category</mat-icon>
+      <mat-error>Please select a category</mat-error>
+    </mat-form-field>
+
+    <!-- Quantity -->
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Quantity</mat-label>
+      <input matInput type="number" [(ngModel)]="product.currentQuantity" name="currentQuantity" required min="0">
+      <mat-icon matSuffix>format_list_numbered</mat-icon>
+      <mat-error>Please enter a valid quantity</mat-error>
+    </mat-form-field>
+
+    <!-- Unit of Measure -->
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Unit of Measure</mat-label>
+      <mat-select [(ngModel)]="product.unitOfMeasure" name="unitOfMeasure" required>
+        <mat-option value="UNIT">Unit</mat-option>
+        <mat-option value="LITER">Liter</mat-option>
+        <mat-option value="KILOGRAM">Kilogram</mat-option>
+      </mat-select>
+      <mat-icon matSuffix>straighten</mat-icon>
+      <mat-error>Please select a unit</mat-error>
+    </mat-form-field>
+
+    <!-- Expiration Date -->
+    <div class="date-field">
+      <label>Expiration Date</label>
+      <input type="date" [(ngModel)]="product.expirationDate" name="expirationDate" class="date-input" required>
+      <mat-icon class="date-icon">event</mat-icon>
+    </div>
+
+    <!-- Finished Product Toggle -->
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Is Finished Product?</mat-label>
+      <mat-select [(ngModel)]="product.isFinishedProduct" name="isFinishedProduct" required>
+        <mat-option [value]="true">Yes</mat-option>
+        <mat-option [value]="false">No</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Selling Price (visible only if finished product) -->
+    <mat-form-field *ngIf="product.isFinishedProduct" appearance="outline" class="form-field">
+      <mat-label>Selling Price</mat-label>
+      <input matInput type="number" [(ngModel)]="product.sellingPrice" name="sellingPrice" min="0">
+      <mat-icon matSuffix>attach_money</mat-icon>
+    </mat-form-field>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" class="submit-btn">
+        <mat-icon>save</mat-icon> Create Product
+      </button>
+      <button mat-stroked-button type="button" (click)="resetForm()" class="reset-btn">
+        <mat-icon>clear</mat-icon> Clear Form
+      </button>
+    </div>
+  </form>
+</div>

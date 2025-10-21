@@ -1,0 +1,14 @@
+<mat-card> 
+  <h2>Revenu quotidien</h2>
+  <apx-chart [series]="dailySeries" [chart]="barChart" [xaxis]="dailyXAxis"></apx-chart>
+</mat-card>
+
+<mat-card>
+  <h2>Revenu hebdomadaire</h2>
+  <apx-chart [series]="weeklySeries" [chart]="lineChart" [xaxis]="weeklyXAxis"></apx-chart>
+</mat-card>
+
+<mat-card>
+  <h2>Revenu par type</h2>
+  <apx-chart [series]="typeSeries" [chart]="pieChart" [labels]="typeLabels"></apx-chart>
+</mat-card>

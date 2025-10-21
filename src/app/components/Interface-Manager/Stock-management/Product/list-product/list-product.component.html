@@ -1,0 +1,101 @@
+<div class="product-manager">
+  <!-- Header avec bouton + filtrage -->
+  <mat-toolbar color="primary" class="mat-elevation-z4">
+    <span class="catalog-title">
+      <mat-icon>inventory_2</mat-icon>
+      Product Catalog
+    </span>
+    <span class="spacer"></span>
+    <mat-form-field appearance="outline" floatLabel="auto">
+      <mat-label>Filter by Category</mat-label>
+      <mat-select [(value)]="selectedCategory">
+        <mat-option *ngFor="let cat of filteredCategories" [value]="cat">{{ cat | titlecase }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <button mat-raised-button color="accent" (click)="navigateToCreate()">
+      <mat-icon>add</mat-icon>
+      Add Product
+    </button>
+  </mat-toolbar>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-state">
+    <mat-spinner></mat-spinner>
+    <p>Loading your products...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error-state mat-elevation-z2">
+    <mat-icon color="warn">error</mat-icon>
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Produits groupés par catégorie -->
+  <div *ngIf="!isLoading && groupedProducts" class="categories-container">
+    <div *ngFor="let category of productCategories">
+      <ng-container *ngIf="getFilteredProducts(category).length > 0">
+        <div class="category-header">
+          <h2>
+            <mat-icon>category</mat-icon>
+            {{ category | titlecase }}
+          </h2>
+          <span class="item-count mat-chip">
+            {{ getFilteredProducts(category).length }} items
+          </span>
+        </div>
+
+        <div class="products-grid">
+          <mat-card *ngFor="let product of getFilteredProducts(category)" class="product-card mat-elevation-z2">
+            <div class="product-header">
+              <h3 class="product-name">{{ product.nameProduct }}</h3>
+              <div class="product-actions">
+                <button mat-icon-button color="primary" (click)="navigateToEdit(product.idProduct!)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="deleteProduct(product.idProduct!)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </div>
+
+            <!-- Barre de progression personnalisée conservée -->
+            <div class="progress-container">
+              <div class="progress" role="progressbar"
+                   [attr.aria-valuenow]="product.currentQuantity"
+                   aria-valuemin="0"
+                   [attr.aria-valuemax]="product.currentQuantity">
+                <div class="progress-bar"
+                     [ngClass]="getProgressBarClass(product.currentQuantity)"
+                     [style.width]="getProgressBarWidth(product.currentQuantity)">
+                </div>
+              </div>
+              <span class="quantity-text">{{ product.currentQuantity }} {{ product.unitOfMeasure.toLowerCase() }}</span>
+            </div>
+
+            <div class="product-details">
+              <div class="detail-item">
+                <mat-icon>inventory</mat-icon>
+                <span>{{ product.currentQuantity }} {{ product.unitOfMeasure.toLowerCase() }}</span>
+              </div>
+              <div class="detail-item">
+                <mat-icon>event</mat-icon>
+                <span>Expires: {{ product.expirationDate | date:'mediumDate' }}</span>
+              </div>
+            </div>
+          </mat-card>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- Aucun produit -->
+  <div *ngIf="!isLoading && products.length === 0" class="empty-state">
+    <mat-icon class="empty-icon">inventory_2</mat-icon>
+    <h3>No products found</h3>
+    <p>Get started by adding your first product</p>
+    <button mat-raised-button color="accent" (click)="navigateToCreate()">
+      <mat-icon>add</mat-icon>
+      Add Product
+    </button>
+  </div>
+</div>

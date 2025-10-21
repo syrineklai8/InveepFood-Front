@@ -1,0 +1,89 @@
+.container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: 'Roboto', sans-serif;
+  color: #1a237e; // bleu foncé (pour le texte)
+  background-color: #f9fafb; // blanc cassé très clair en fond global
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(26, 35, 126, 0.1);
+}
+
+.input-card {
+  background-color: #e3f2fd;  // bleu clair pastel doux
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+}
+
+.full-width {
+  width: 100%;
+}
+
+button.mat-raised-button {
+  background: #1976d2; // bleu moyen vif
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background: #1565c0;
+  }
+
+  &:disabled {
+    background: #90caf9;
+    color: #e3f2fd;
+  }
+}
+
+.spinner {
+  margin: 1rem auto 0;
+  color: #1976d2;
+}
+
+.error-message {
+  color: #d32f2f; // rouge d'erreur vif
+  font-weight: 700;
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.result-card {
+  margin-top: 2.5rem;
+  padding: 2.5rem;
+  background-color: #ffffff; // blanc pur pour contraster
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(25, 118, 210, 0.15);
+  border: 1px solid #bbdefb; // bordure bleu clair
+
+  .dish-name {
+    font-weight: 800;
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    color: #0d47a1; // bleu foncé très lisible
+    text-align: center;
+  }
+
+  h3 {
+    margin-top: 1.5rem;
+    color: #1976d2;
+    font-weight: 700;
+    border-bottom: 2px solid #bbdefb;
+    padding-bottom: 0.3rem;
+  }
+
+  p {
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: #37474f; // gris bleuté foncé
+    margin-top: 0.6rem;
+    white-space: pre-line; // pour respecter retours à la ligne
+  }
+}

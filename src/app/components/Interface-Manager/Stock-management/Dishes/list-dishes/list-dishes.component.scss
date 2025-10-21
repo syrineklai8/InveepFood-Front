@@ -1,0 +1,66 @@
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.dishes-container {
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); // ✅ réduire min-width
+  gap: 16px; // ✅ réduire l’espace entre cards
+}
+
+.dish-card {
+  border-radius: 12px; // un peu plus petit
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  mat-card-header {
+    padding-bottom: 8px;
+  }
+
+  img {
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2e7d32; // Material Green
+  }
+
+  mat-card-actions {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    padding: 16px;
+  }
+}
+
+.editor-container {
+  padding: 30px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,23 @@
+<h2 mat-dialog-title class="dialog-title">Rebuts</h2>
+
+<mat-dialog-content [formGroup]="form" class="dialog-content">
+  <div formArrayName="dishes" class="dishes-list">
+    <div *ngFor="let dish of dishesControls; let i = index" [formGroupName]="i" class="dish-item">
+      <p class="dish-name">{{ dish.get('name')?.value }}</p>
+      <mat-form-field appearance="outline" class="quantity-field">
+        <mat-label>Quantité</mat-label>
+        <input matInput type="number" formControlName="quantity" min="0">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <mat-form-field appearance="outline" class="comment-field">
+    <mat-label>Commentaire</mat-label>
+    <textarea matInput formControlName="comment" rows="3"></textarea>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-stroked-button color="warn" (click)="close()">Annuler</button>
+  <button mat-raised-button color="primary" (click)="save()">Enregistrer</button>
+</mat-dialog-actions>

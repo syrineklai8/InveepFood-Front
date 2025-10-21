@@ -1,0 +1,60 @@
+<div class="signup-container">
+  <div class="card">
+    <h2 class="title">Create an Account
+</h2>
+    
+    <form (ngSubmit)="onSubmit()" class="signup-form">
+      <div class="form-group">
+        <label for="nameStaff"> Name</label>
+        <input 
+          type="text" 
+          id="nameStaff" 
+          [(ngModel)]="staffData.nameStaff" 
+          name="nameStaff" 
+          required
+          placeholder="Entrez votre nom complet">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address
+</label>
+        <input 
+          type="email" 
+          id="email" 
+          [(ngModel)]="staffData.email" 
+          name="email" 
+          required
+          placeholder="exemple@domaine.com">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          [(ngModel)]="staffData.password" 
+          name="password" 
+          required
+          placeholder="••••••••">
+      </div>
+
+      <div class="form-group">
+        <label for="roleStaff">Rôle</label>
+        <select 
+          id="roleStaff" 
+          [(ngModel)]="staffData.roleStaff" 
+          name="roleStaff"
+          class="role-select">
+          <option *ngFor="let role of roles" [value]="role">{{role}}</option>
+        </select>
+      </div>
+
+      <button type="submit" class="submit-btn">Sign Up</button>
+    </form>
+
+    <div class="login-link">
+      <span>Already registered ?</span>
+<!-- Remplacez le lien par -->
+<button (click)="navigateToLogin()" class="login-btn">Sign In</button>    </div>
+  </div>
+</div>

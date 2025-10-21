@@ -1,0 +1,50 @@
+<div class="product-container">
+  <h2>Produits en stock</h2>
+
+  <div *ngIf="isLoading" class="loading">
+    <mat-progress-bar mode="indeterminate" color="accent"></mat-progress-bar>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <mat-icon color="warn">error</mat-icon> {{ error }}
+  </div>
+
+  <div *ngIf="!isLoading && products.length === 0" class="no-data">
+    <mat-icon>inventory_2</mat-icon> Aucun produit trouvé.
+  </div>
+
+  <mat-form-field appearance="fill" class="filter-dropdown" *ngIf="!isLoading && products.length > 0">
+    <mat-label>Filtrer par catégorie</mat-label>
+    <mat-select [(value)]="selectedCategory">
+      <mat-option value="ALL">Toutes les catégories</mat-option>
+      <mat-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <div *ngIf="!isLoading && products.length > 0" class="group-container">
+    <div *ngFor="let category of filteredGroupedProducts | keyvalue">
+      <h3 class="category-title">
+        <mat-icon class="category-icon">category</mat-icon>
+        {{ category.key }}
+      </h3>
+
+      <div class="products-grid">
+        <mat-card *ngFor="let product of category.value" [ngClass]="getColor(product.currentQuantity)">
+          <mat-card-title>{{ product.nameProduct }}</mat-card-title>
+          <mat-divider></mat-divider>
+          <mat-card-content>
+            <div class="product-info">
+              <p><strong>Quantité :</strong> {{ product.currentQuantity }} {{ product.unitOfMeasure }}</p>
+              <p><strong>Expiration :</strong> {{ product.expirationDate | date:'dd/MM/yyyy' }}</p>
+            </div>
+            <mat-progress-bar
+              mode="determinate"
+              [value]="product.currentQuantity"
+              [color]="getColor(product.currentQuantity)">
+            </mat-progress-bar>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>

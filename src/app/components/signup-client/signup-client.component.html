@@ -1,0 +1,57 @@
+<div class="signup-container">
+  <div class="signup-left">
+    <div class="app-name">Inveep<span>Food</span></div>
+    <div class="sections">
+      <div class="section-card">
+        <h3>ERP Intelligente pour Restaurant</h3>
+        <p>Gérez les stocks, le personnel et les fournisseurs facilement. Suivez les ingrédients, automatisez les commandes et archivez les documents — tout au même endroit.</p>
+      </div>
+      <div class="section-card">
+        <h3>Expérience de Restauration Fluide</h3>
+        <p>Prêt pour tablette pour les serveurs, mises à jour en temps réel pour les chefs, et récompenses pour les équipes de livraison. Sur place ou en livraison, nous simplifions tout.</p>
+      </div>
+      <div class="section-card">
+        <h3>Conçu pour l’Efficacité</h3>
+        <p>Idées de recettes avec IA, tableaux de bord basés sur les rôles et facturation sans papier. Votre restaurant, plus intelligent et plus rapide.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="signup-right">
+    <mat-card class="signup-card">
+      <h2 class="title">Créer un compte client</h2>
+
+      <form (ngSubmit)="onSubmit()" class="signup-form">
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Nom complet</mat-label>
+          <input matInput [(ngModel)]="user.name" name="name" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput [(ngModel)]="user.email" name="email" type="email" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Mot de passe</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" [(ngModel)]="user.password" name="password" required />
+          <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" [attr.aria-label]="'Voir le mot de passe'" [attr.aria-pressed]="!hidePassword" type="button">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Adresse</mat-label>
+          <input matInput [(ngModel)]="user.address" name="address" />
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" class="submit-btn">Créer le compte</button>
+      </form>
+
+      <div class="signup-link">
+        <span>Vous avez déjà un compte ?</span>
+        <a [routerLink]="['/login']" class="signup-btn">Se connecter</a>
+      </div>
+    </mat-card>
+  </div>
+</div>

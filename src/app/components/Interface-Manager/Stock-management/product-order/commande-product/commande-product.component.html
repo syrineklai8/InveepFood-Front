@@ -1,0 +1,54 @@
+<mat-card class="order-form mat-elevation-z4">
+  <mat-card-title>
+    🧾 Créer une commande de produits
+  </mat-card-title>
+
+  <mat-card-content>
+    <!-- Sélection du fournisseur -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Sélectionner un fournisseur</mat-label>
+      <mat-select [(ngModel)]="selectedSupplierId">
+        <mat-option *ngFor="let supplier of suppliers" [value]="supplier.idSupplier">
+          {{ supplier.nameSupplier }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Produits disponibles -->
+    <div *ngIf="selectedSupplierId">
+      <h3 class="section-title">📦 Produits disponibles</h3>
+      <mat-card class="product-card" *ngFor="let product of getProductsBySupplier()">
+        <div class="product-info">
+          <span class="product-name">{{ product.nameProduct }}</span>
+          <span class="product-details">
+            {{ product.currentQuantity }} {{ product.unitOfMeasure }}
+          </span>
+        </div>
+        <button mat-mini-fab color="primary" (click)="addProduct(product)">
+          <mat-icon>add</mat-icon>
+        </button>
+      </mat-card>
+
+      <!-- Produits sélectionnés -->
+      <h3 class="section-title">✅ Produits sélectionnés</h3>
+      <mat-card class="product-card" *ngFor="let item of selectedProducts">
+        <div class="product-info">
+          <span class="product-name">{{ item.product.nameProduct }}</span>
+          <mat-form-field appearance="outline" class="quantity-input">
+            <input matInput type="number" [(ngModel)]="item.quantity" min="1" />
+          </mat-form-field>
+        </div>
+        <button mat-icon-button color="warn" (click)="removeProduct(item.product.idProduct!)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-card>
+
+      <!-- Bouton de soumission -->
+      <div class="submit-section">
+        <button mat-raised-button color="accent" (click)="submitOrder()">
+          <mat-icon>send</mat-icon>&nbsp; Envoyer la commande
+        </button>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

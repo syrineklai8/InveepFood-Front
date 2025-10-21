@@ -1,0 +1,61 @@
+<!-- 🔹 Toggle pour le DELIVERYMAN seulement -->
+<div *ngIf="staff?.roleStaff === 'DELIVERYMAN'" class="deliveryman-info">
+  <button mat-stroked-button color="primary" (click)="togglePointsLevel()">
+    {{ showPointsLevel ? 'Cacher' : 'Afficher' }} Points et Niveau
+  </button>
+
+  <div *ngIf="showPointsLevel" class="points-level-container">
+    <p><strong>Points :</strong> {{ staff.points }}</p>
+    <p class="level-row">
+      <strong>Niveau :</strong>
+      <span class="level-badge" 
+            [ngStyle]="{'background-color': getLevelColor(staff.level)}"
+            matTooltip="{{ staff.level }}" 
+            aria-label="Level badge">
+      </span>
+      <span class="level-text">{{ staff.level }}</span>
+    </p>
+  </div>
+
+  <mat-divider></mat-divider>
+</div>
+
+<!-- 🔹 Historique des commandes -->
+<h2 class="title">Votre Historique de Commandes</h2>
+
+<!-- Cas où aucune commande n'est présente -->
+<div *ngIf="orderHistory.length === 0" class="empty-state">
+  <mat-icon color="warn" class="empty-icon">history</mat-icon>
+  <p>Aucune commande passée.</p>
+</div>
+
+<!-- Liste des commandes -->
+<div *ngIf="orderHistory.length > 0" class="orders-container">
+  <mat-card *ngFor="let order of orderHistory" class="order-card" appearance="outlined">
+    
+    <mat-card-header>
+      <mat-card-title>Commande ID: {{ order.idOrder }}</mat-card-title>
+      <mat-card-subtitle>
+        Statut: <span [ngClass]="order.orderStatus?.toLowerCase()">{{ order.orderStatus }}</span>
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p><strong>Prix :</strong> {{ order.price | currency: 'USD':'symbol':'1.2-2' }}</p>
+      <p *ngIf="order.notes"><strong>Remarques :</strong> {{ order.notes }}</p>
+      <p *ngIf="order.address"><strong>Adresse :</strong> {{ order.address }}</p>
+      <p *ngIf="order.phone"><strong>Téléphone :</strong> {{ order.phone }}</p>
+      <p *ngIf="order.paymentMethod"><strong>Paiement :</strong> {{ order.paymentMethod | titlecase }}</p>
+    </mat-card-content>
+
+    <mat-divider></mat-divider>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" disabled>
+        <mat-icon>receipt_long</mat-icon>
+        Détails
+      </button>
+    </mat-card-actions>
+
+  </mat-card>
+</div>

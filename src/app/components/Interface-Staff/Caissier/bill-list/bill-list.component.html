@@ -1,0 +1,101 @@
+<div class="filters">
+  <!-- Filtre par date -->
+  <mat-form-field appearance="outline">
+    <mat-label>Filtrer par date</mat-label>
+    <input matInput [matDatepicker]="picker" [(ngModel)]="filterDate" placeholder="Choisir une date">
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+  <!-- Recherche par numéro de table -->
+  <mat-form-field appearance="outline">
+    <mat-label>Rechercher par table</mat-label>
+    <input matInput type="text" [(ngModel)]="searchTable" placeholder="Numéro de table">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+</div>
+
+<mat-table [dataSource]="filteredOrders" class="mat-elevation-z8">
+
+  <!-- ID Column -->
+  <ng-container matColumnDef="id">
+    <mat-header-cell *matHeaderCellDef>ID</mat-header-cell>
+    <mat-cell *matCellDef="let order">{{ order.idOrder }}</mat-cell>
+  </ng-container>
+
+  <!-- Table Column -->
+  <ng-container matColumnDef="table">
+    <mat-header-cell *matHeaderCellDef>Table</mat-header-cell>
+    <mat-cell *matCellDef="let order">{{ order.numTable }}</mat-cell>
+  </ng-container>
+
+  <!-- ✅ Dishes Column -->
+  <ng-container matColumnDef="dishes">
+    <mat-header-cell *matHeaderCellDef>Plats</mat-header-cell>
+    <mat-cell *matCellDef="let order">
+      <ul class="dish-list">
+        <li *ngFor="let line of order.dishLines">
+          {{ line.dish?.nameDishe }} x{{ line.quantity }}
+        </li>
+      </ul>
+    </mat-cell>
+  </ng-container>
+
+  <!-- Price Column -->
+  <ng-container matColumnDef="price">
+    <mat-header-cell *matHeaderCellDef>Prix Total</mat-header-cell>
+    <mat-cell *matCellDef="let order">{{ order.price }} DT</mat-cell>
+  </ng-container>
+
+  <!-- Payment Status Column -->
+  <ng-container matColumnDef="paid">
+    <mat-header-cell *matHeaderCellDef>Statut Paiement</mat-header-cell>
+    <mat-cell *matCellDef="let order">
+      <span [ngClass]="order.paid ? 'paid' : 'not-paid'">
+        {{ order.paid ? 'Payé' : 'Non Payé' }}
+      </span>
+    </mat-cell>
+  </ng-container>
+
+  <!-- Action Column -->
+  <ng-container matColumnDef="action">
+    <mat-header-cell *matHeaderCellDef>Action</mat-header-cell>
+    <mat-cell *matCellDef="let order">
+      <button mat-raised-button color="accent" (click)="payOrder(order)" [disabled]="order.paid">
+        <mat-icon>payment</mat-icon> PAYER
+      </button>
+    </mat-cell>
+  </ng-container>
+
+  <!-- Reçu Column -->
+  <ng-container matColumnDef="receipt">
+    <mat-header-cell *matHeaderCellDef>Reçu</mat-header-cell>
+    <mat-cell *matCellDef="let order">
+      <ng-container *ngIf="order.numTable">
+        <!-- Bouton Télécharger -->
+        <button mat-icon-button color="warn" (click)="generateReceipt(order)">
+          <mat-icon>download</mat-icon>
+        </button>
+
+        <!-- Bouton Imprimer -->
+        <button mat-icon-button color="primary" (click)="generateReceipt(order, true)">
+          <mat-icon>print</mat-icon>
+        </button>
+      </ng-container>
+    </mat-cell>
+  </ng-container>
+
+  <!-- Facture Column -->
+  <ng-container matColumnDef="invoice">
+    <mat-header-cell *matHeaderCellDef>Facture</mat-header-cell>
+    <mat-cell *matCellDef="let order">
+      <button mat-icon-button color="primary" (click)="openInvoiceModal(order)">
+        <mat-icon>receipt</mat-icon>
+      </button>
+    </mat-cell>
+  </ng-container>
+
+  <!-- Header & Row -->
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+</mat-table>

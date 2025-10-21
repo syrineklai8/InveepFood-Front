@@ -1,0 +1,266 @@
+.login-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #7ac5dc 0%, #127891 100%);
+  font-family: 'Poppins', sans-serif;
+.logo-container .logo {
+  width: 100px; /* ajuste selon besoin */
+  height: auto;
+  margin-bottom: -0px; /* remonte le logo de 10px */
+
+}
+  .login-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.05);
+
+    .app-name {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 2rem;
+
+      span {
+        color: #ffd700; // GELIVRO second color
+      }
+    }
+
+    .sections {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+
+      .section-card {
+        background: rgba(255,255,255,0.1);
+        border-radius: 15px;
+        padding: 1.8rem;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        cursor: pointer;
+
+        &:hover {
+          transform: translateY(-5px);
+          background: rgba(255,255,255,0.15);
+        }
+
+        h3 {
+          font-size: 1.6rem;
+          font-weight: 700;
+          color: #fff;
+          margin-bottom: 0.5rem;
+        }
+
+        p {
+          font-size: 1rem;
+          color: rgba(255,255,255,0.85);
+          line-height: 1.5;
+        }
+      }
+    }
+  }
+
+  .login-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem;
+
+    .toggle-login {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 2rem;
+
+      button {
+        padding: 0.5rem 1.2rem;
+        margin-left: 1rem;
+        border: none;
+        border-radius: 25px;
+        background-color: rgba(255,255,255,0.3);
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+
+        &.active {
+          background-color: white;
+          color: #126882;
+        }
+
+        &:hover {
+          background-color: rgba(255,255,255,0.6);
+        }
+      }
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 400px;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+
+      .title {
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin-bottom: 2rem;
+        color: #2d3748;
+      }
+
+      .login-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        label {
+          font-size: 0.9rem;
+          color: #4a5568;
+          font-weight: 500;
+        }
+
+        input {
+          padding: 0.8rem 1rem;
+          border: 1px solid #e2e8f0;
+          border-radius: 8px;
+          font-size: 1rem;
+          background-color: #f8fafc;
+
+          &:focus {
+            outline: none;
+            border-color: #238fdd;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+          }
+        }
+      }
+
+      .submit-btn {
+        background-color: #1c8dde;
+        color: white;
+        border: none;
+        padding: 1rem;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+
+        &:hover {
+          background-color: #106aaa;
+          transform: translateY(-2px);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+      }
+
+      .signup-link, .forgot-password-link {
+        text-align: center;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+        color: #718096;
+
+        a {
+          color: #667eea;
+          font-weight: 600;
+          cursor: pointer;
+          text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .login-container {
+    flex-direction: column;
+
+    .login-left, .login-right {
+      flex: unset;
+      width: 100%;
+      padding: 2rem;
+    }
+
+    .login-left {
+      order: 2;
+      text-align: center;
+
+      .sections {
+        .section-card {
+          h3 {
+            font-size: 1.5rem;
+          }
+        }
+      }
+    }
+  }
+}
+.login-footer {
+  background-color: #044879;
+  color: white;
+  padding: 2rem 3rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-left, .footer-right {
+  flex: 1;
+  min-width: 250px;
+  margin-bottom: 1rem;
+}
+
+.footer-left h3, .footer-right h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.footer-left p, .footer-right p {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 0.4rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-left, .footer-right {
+    min-width: unset;
+  }
+}

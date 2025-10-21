@@ -1,0 +1,63 @@
+<div class="order-list-container">
+  <h2 class="title">Commandes</h2>
+
+  <mat-card *ngFor="let order of orders" class="order-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon color="primary">event_seat</mat-icon> Table {{ order.numTable }}
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p>
+        <mat-icon>assignment</mat-icon>
+        <strong>Statut :</strong>
+        <ng-container [ngSwitch]="order.orderStatus">
+          <div *ngSwitchCase="'IN_PROGRESS'" class="status-progress">
+            <mat-chip color="primary" selected>
+              En cours
+            </mat-chip>
+            <mat-progress-bar mode="indeterminate" color="primary"></mat-progress-bar>
+          </div>
+          <mat-chip color="accent" selected *ngSwitchCase="'COMPLETED'">Terminé</mat-chip>
+          <mat-chip color="warn" selected *ngSwitchCase="'CANCELLED'">Annulé</mat-chip>
+          <mat-chip *ngSwitchDefault>{{ order.orderStatus }}</mat-chip>
+        </ng-container>
+      </p>
+
+      <p>
+        <mat-icon>paid</mat-icon>
+        <strong>Prix total :</strong> {{ order.price }} DT
+      </p>
+
+      <p>
+        <mat-icon>restaurant_menu</mat-icon>
+        <strong>Plats :</strong>
+        <span *ngFor="let dishLine of order.dishLines; let i = index">
+          {{ dishLine.dish.nameDishe }} (x{{ dishLine.quantity }})<span *ngIf="i < order.dishLines.length - 1">, </span>
+        </span>
+      </p>
+
+      <p *ngIf="order.notes">
+        <mat-icon>note_alt</mat-icon>
+        <strong>Remarques :</strong> {{ order.notes }}
+      </p>
+     <p>
+  <mat-icon [style.color]="order.paid ? 'green' : 'red'">
+    {{ order.paid ? 'check_circle' : 'cancel' }}
+  </mat-icon>
+  <strong>Payé :</strong> {{ order.paid ? 'Oui' : 'Non' }}
+</p>
+
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="warn" (click)="generateReceipt(order)">
+        🧾 Télécharger le Reçu
+      </button>
+       <button mat-raised-button color="primary" (click)="generateReceipt(order, true)">
+    🖨️ Imprimer
+  </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

@@ -1,0 +1,25 @@
+<div class="container">
+  <mat-card class="input-card">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nom du plat</mat-label>
+      <input matInput [(ngModel)]="dishNameInput" placeholder="Entrez un nom de plat" />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="getPrediction()" [disabled]="loading || !dishNameInput.trim()">
+      Rechercher
+    </button>
+
+    <mat-progress-spinner *ngIf="loading" mode="indeterminate" diameter="40" class="spinner"></mat-progress-spinner>
+
+    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </mat-card>
+
+  <mat-card *ngIf="prediction" class="result-card">
+    <h2 class="dish-name">{{ prediction?.dishName }}</h2>
+    <h3>Ingrédients</h3>
+    <p>{{ prediction?.ingredients }}</p>
+
+    <h3>Recette</h3>
+    <p>{{ prediction?.recipeNotes }}</p>
+  </mat-card>
+</div>
